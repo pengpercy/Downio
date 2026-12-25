@@ -66,6 +66,8 @@ ln -rsf Downio.AppDir/opt/Downio/Downio Downio.AppDir/AppRun
 ln -rsf Downio.AppDir/usr/share/applications/com.Downio.app.desktop Downio.AppDir
 cp resources/appimage/Downio.appdata.xml Downio.AppDir/usr/share/metainfo/com.Downio.app.appdata.xml
 
+# AppImage users need read access and the same execute access as the packaging user.
+chmod -R a+rX Downio.AppDir
 ARCH="$appimage_arch" ./appimagetool -v Downio.AppDir "Downio-$VERSION.linux.$appimage_arch.AppImage"
 
 mkdir -p resources/deb/opt/Downio/
