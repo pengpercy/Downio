@@ -3,8 +3,8 @@
         <OutputType>WinExe</OutputType>
         <IsWindowsTarget Condition="$([MSBuild]::IsOSPlatform('Windows')) or '$(RuntimeIdentifier)' == 'win-x64' or '$(RuntimeIdentifier)' == 'win-arm64'">true</IsWindowsTarget>
         <IsWindowsTarget Condition="'$(IsWindowsTarget)' == ''">false</IsWindowsTarget>
-        <TargetFramework Condition="'$(IsWindowsTarget)' == 'true'">net10.0-windows10.0.19041.0</TargetFramework>
-        <TargetFramework Condition="'$(IsWindowsTarget)' != 'true'">net10.0</TargetFramework>
+        <TargetFramework Condition="'$(IsWindowsTarget)' == 'true'">net11.0-windows10.0.19041.0</TargetFramework>
+        <TargetFramework Condition="'$(IsWindowsTarget)' != 'true'">net11.0</TargetFramework>
         <EnableWindowsTargeting Condition="'$(IsWindowsTarget)' == 'true'">true</EnableWindowsTargeting>
         <Nullable>enable</Nullable>
         <!-- Function pointers for native callbacks (macOS notification permission block) -->
@@ -16,7 +16,7 @@
         <ApplicationManifest>app.manifest</ApplicationManifest>
         <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
         <ApplicationIcon>Assets/Branding/app_ico.ico</ApplicationIcon>
-        <Version>1.0.101</Version>
+        <Version>1.0.102</Version>
         <InformationalVersion>$(Version)</InformationalVersion>
         <!-- Avoid NU1900 when a developer is building offline; CI retains package vulnerability auditing. -->
         <NuGetAudit Condition="'$(CI)' != 'true'">false</NuGetAudit>

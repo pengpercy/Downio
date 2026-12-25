@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.102 - 2026-12-26
+
+- On Linux, custom title bar windows now use a subtler 6px corner radius to better match system windows, with a soft drop shadow when compositing is available (slightly softer when inactive) and automatic fallback when maximized, fullscreen, or uncomposited.
+- Upgraded runtime and CI toolchain to .NET 11.
+- Fixed Linux AppImage packaging warnings (`appstream` dependency and readable/executable permissions inside the AppDir).
+
 ## 1.0.101 - 2026-12-25
 
 - On Linux, custom title bar windows now use circular caption buttons matching the desktop environment's left/right layout, with rounded window corners and a 1px outline when compositing is available.
