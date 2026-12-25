@@ -89,7 +89,7 @@ public partial class MainWindow : Window
 
         var titleBarHeight = ExtendClientAreaTitleBarHeightHint > 0 ? ExtendClientAreaTitleBarHeightHint : 44d;
 
-        var trafficLightsRight = 60d;
+        var trafficLightsRight = vm.IsLinux && LinuxDesktop.UsesDrawnDecorations ? 98d : 60d;
         if (vm.IsMacOS)
         {
             var handle = TryGetPlatformHandle()?.Handle ?? IntPtr.Zero;

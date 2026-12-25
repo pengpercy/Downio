@@ -150,8 +150,8 @@ public partial class MainWindowViewModel : ViewModelBase
     [ObservableProperty]
     private Thickness _titleBarToolsMargin = new(0);
 
-    // Toolbar content spanning the title bar keeps clear of the Windows caption buttons on the right.
-    public Thickness TitleBarTrailingMargin => new(24, 0, IsWindowsLikeLayout ? 150 : 16, 0);
+    // Toolbar content spanning the title bar keeps clear of the caption buttons on the right.
+    public Thickness TitleBarTrailingMargin => new(24, 0, IsWindowsLikeLayout ? (IsLinux ? 110 : 150) : 16, 0);
 
     partial void OnIsPaneOpenChanged(bool value)
     {
@@ -1416,8 +1416,8 @@ public partial class MainWindowViewModel : ViewModelBase
     {
         if (IsMacOS) return true;
         if (!IsLinux) return false;
-        // Avalonia's drawn title bar always puts its caption buttons on the right
-        if (LinuxDesktop.UsesDrawnDecorations) return false;
+        if (LinuxDesktop.UsesDrawnDecorations)
+            return LinuxDesktop.LinuxButtonSide == CaptionButtonSide.Left;
 
         try
         {

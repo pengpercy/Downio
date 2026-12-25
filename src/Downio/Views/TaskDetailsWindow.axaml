@@ -204,7 +204,7 @@
                         <Grid ColumnDefinitions="76, *, Auto" ColumnSpacing="10">
                             <TextBlock Grid.Column="0" Classes="fieldLabel" Text="{DynamicResource LabelTaskId}" Margin="0,7,0,0" />
                             <SelectableTextBlock Grid.Column="1" Text="{Binding Id}" FontSize="12"
-                                                 FontFamily="Menlo, Consolas, monospace" Opacity="0.85"
+                                                 FontFamily="Menlo, Consolas, Noto Sans Mono CJK SC, monospace" Opacity="0.85"
                                                  Margin="0,7,0,0" />
                             <Button Grid.Column="2" Classes="iconButton" Click="OnCopyClick" Tag="{Binding Id}"
                                     ToolTip.Tip="{DynamicResource ToolTipCopy}">

@@ -202,6 +202,8 @@
     <x:String x:Key="DialogSelectDefaultDownloadFolder">选择默认下载文件夹</x:String>
     <x:String x:Key="DialogSelectTorrentFile">选择种子文件</x:String>
     <x:String x:Key="ButtonClose">关闭</x:String>
+    <x:String x:Key="TooltipMaximize">最大化</x:String>
+    <x:String x:Key="TooltipRestore">还原</x:String>
     <x:String x:Key="LabelVersion">版本</x:String>
     <x:String x:Key="LabelDescription">一款现代化的开源下载管理器。</x:String>
     <x:String x:Key="LabelCopyright">© 2026 Downio 贡献者</x:String>

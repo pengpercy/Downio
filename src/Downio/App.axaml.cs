@@ -4,6 +4,7 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Controls.Chrome;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
+using Avalonia.Styling;
 using Avalonia.VisualTree;
 using System;
 using System.Linq;
@@ -38,6 +39,17 @@ public partial class App : Application
             if (panel.GetVisualParent() is Panel { Name: "PART_OverlayWrapper" } wrapper)
                 wrapper.Margin = default;
         });
+
+        if (LinuxDesktop.UsesDrawnDecorations && LinuxDesktop.LinuxButtonSide is { } side)
+        {
+            LinuxDesktop.AttachLinuxWindowChrome();
+            Styles.Add((Styles)this.FindResource("LinuxWindowChromeStyles")!);
+            var key = side == CaptionButtonSide.Left ? "LinuxCaptionOnLeft" : "LinuxCaptionOnRight";
+            Styles.Add(new Style(selector => selector.Is<Window>())
+            {
+                Setters = { new Setter(Window.WindowDecorationsThemeProperty, this.FindResource(key)) }
+            });
+        }
 
         var settings = new SettingsService();
         LocalizationService.Initialize(settings.Settings.Language);

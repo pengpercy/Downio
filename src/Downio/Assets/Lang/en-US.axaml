@@ -202,6 +202,8 @@
     <x:String x:Key="DialogSelectDefaultDownloadFolder">Select Default Download Folder</x:String>
     <x:String x:Key="DialogSelectTorrentFile">Select Torrent File</x:String>
     <x:String x:Key="ButtonClose">Close</x:String>
+    <x:String x:Key="TooltipMaximize">Maximize</x:String>
+    <x:String x:Key="TooltipRestore">Restore</x:String>
     <x:String x:Key="LabelVersion">Version</x:String>
     <x:String x:Key="LabelDescription">A modern, open-source download manager.</x:String>
     <x:String x:Key="LabelCopyright">© 2026 Downio Contributors</x:String>

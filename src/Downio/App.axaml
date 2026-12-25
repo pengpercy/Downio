@@ -30,9 +30,9 @@
             <Setter Property="Foreground" Value="{DynamicResource SystemControlForegroundBaseHighBrush}" />
         </Style>
 
-        <Style Selector="Button#PART_MinimizeButton,
-                         Button#PART_MaximizeButton,
-                         Button#PART_CloseButton">
+        <Style Selector="Button#PART_MinimizeButton:not(.linuxCaption),
+                         Button#PART_MaximizeButton:not(.linuxCaption),
+                         Button#PART_CloseButton:not(.linuxCaption)">
             <Setter Property="Width" Value="46" />
             <Setter Property="MinWidth" Value="46" />
             <Setter Property="HorizontalAlignment" Value="Stretch" />
@@ -42,7 +42,7 @@
             <Setter Property="CornerRadius" Value="0" />
         </Style>
         
-        <Style Selector="Button#PART_CloseButton">
+        <Style Selector="Button#PART_CloseButton:not(.linuxCaption)">
             <Setter Property="Width" Value="47" />
             <Setter Property="MinWidth" Value="47" />
         </Style>
@@ -175,6 +175,7 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceInclude Source="avares://LiveMarkdown.Avalonia/Defaults.axaml" />
+                <ResourceInclude Source="avares://Downio/Styles/LinuxWindowDecorations.axaml" />
             </ResourceDictionary.MergedDictionaries>
             <ResourceDictionary.ThemeDictionaries>
                 <ResourceDictionary x:Key="Light">
@@ -231,6 +232,12 @@
                     <SolidColorBrush x:Key="TrayMenuHeaderBackgroundBrush" Color="#08000000" />
                     <SolidColorBrush x:Key="TrayMenuIconBrush" Color="#C7000000" />
                     <BoxShadows x:Key="TrayMenuShadow">0 8 20 0 #24000000, 0 2 5 0 #12000000</BoxShadows>
+                    <SolidColorBrush x:Key="LinuxCaptionButtonBackgroundBrush" Color="#0D000000" />
+                    <SolidColorBrush x:Key="LinuxCaptionButtonHoverBackgroundBrush" Color="#1A000000" />
+                    <SolidColorBrush x:Key="LinuxCaptionButtonPressedBackgroundBrush" Color="#26000000" />
+                    <SolidColorBrush x:Key="LinuxCaptionCloseHoverBackgroundBrush" Color="#D93829" />
+                    <SolidColorBrush x:Key="LinuxCaptionClosePressedBackgroundBrush" Color="#B8281B" />
+                    <SolidColorBrush x:Key="LinuxCaptionGlyphBrush" Color="#2E2E2E" />
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="Dark">
                     <SolidColorBrush x:Key="TitleBarBackgroundBrush" Color="#242424" />
@@ -287,6 +294,12 @@
                     <SolidColorBrush x:Key="TrayMenuHeaderBackgroundBrush" Color="#0AFFFFFF" />
                     <SolidColorBrush x:Key="TrayMenuIconBrush" Color="#E0FFFFFF" />
                     <BoxShadows x:Key="TrayMenuShadow">0 8 20 0 #66000000, 0 2 5 0 #40000000</BoxShadows>
+                    <SolidColorBrush x:Key="LinuxCaptionButtonBackgroundBrush" Color="#14FFFFFF" />
+                    <SolidColorBrush x:Key="LinuxCaptionButtonHoverBackgroundBrush" Color="#24FFFFFF" />
+                    <SolidColorBrush x:Key="LinuxCaptionButtonPressedBackgroundBrush" Color="#33FFFFFF" />
+                    <SolidColorBrush x:Key="LinuxCaptionCloseHoverBackgroundBrush" Color="#D93829" />
+                    <SolidColorBrush x:Key="LinuxCaptionClosePressedBackgroundBrush" Color="#B8281B" />
+                    <SolidColorBrush x:Key="LinuxCaptionGlyphBrush" Color="#E6E6E6" />
                 </ResourceDictionary>
             </ResourceDictionary.ThemeDictionaries>
 

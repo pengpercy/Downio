@@ -116,7 +116,14 @@ public class NotificationService
     // --- Linux 实现 ---
     private static void ShowLinuxNotification(string title, string message)
     {
-        RunProcess("notify-send", $"\"{EscapeForScript(title)}\" \"{EscapeForScript(message)}\"");
+        try
+        {
+            RunProcess("notify-send", $"\"{EscapeForScript(title)}\" \"{EscapeForScript(message)}\"");
+        }
+        catch (System.ComponentModel.Win32Exception)
+        {
+            // notify-send is optional on minimal Linux environments.
+        }
     }
 
     // --- 辅助方法 ---

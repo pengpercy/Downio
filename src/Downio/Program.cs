@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Media;
 using System;
 using System.Reflection;
 using System.Threading.Tasks;
@@ -70,7 +71,8 @@ sealed class Program
 
     // Avalonia configuration, don't remove; also used by visual designer.
     public static AppBuilder BuildAvaloniaApp()
-        => AppBuilder.Configure<App>()
+    {
+        var builder = AppBuilder.Configure<App>()
             .UsePlatformDetect()
             .WithInterFont()
             .LogToTrace()
@@ -88,6 +90,26 @@ sealed class Program
             .With(new X11PlatformOptions { EnableDrawnDecorations = LinuxDesktop.UsesDrawnDecorations })
 #pragma warning restore AVALONIA_X11_CSD
             .With(Win32Options());
+
+        if (OperatingSystem.IsLinux())
+        {
+            builder.With(new FontManagerOptions
+            {
+                DefaultFamilyName = "fonts:Inter#Inter",
+                FontFallbacks =
+                [
+                    new FontFallback { FontFamily = new FontFamily("Noto Sans CJK SC") },
+                    new FontFallback { FontFamily = new FontFamily("Source Han Sans SC") },
+                    new FontFallback { FontFamily = new FontFamily("HarmonyOS Sans SC") },
+                    new FontFallback { FontFamily = new FontFamily("MiSans") },
+                    new FontFallback { FontFamily = new FontFamily("WenQuanYi Micro Hei") },
+                    new FontFallback { FontFamily = new FontFamily("Noto Sans CJK TC") },
+                ]
+            });
+        }
+
+        return builder;
+    }
 
     // Windows 7 has neither WaitOnAddress (needed by ANGLE's av_libglesv2.dll) nor DirectComposition,
     // so the Win7 package renders in software into a plain redirection surface.
