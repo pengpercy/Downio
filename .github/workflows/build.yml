@@ -54,8 +54,7 @@ jobs:
             $output = Join-Path $env:RUNNER_TEMP "downio/$package"
             $publishOptions = @(
               '-c', 'Release', '-r', $runtime, '-o', 'build/Downio',
-              '--artifacts-path', "$output/compile", '--self-contained',
-              '-p:PublishSingleFile=true', '-p:EnableCompressionInSingleFile=true'
+              '--artifacts-path', "$output/compile", '--self-contained'
             )
             if ($package -eq 'win7-x64') { $publishOptions += '-p:Win7Compat=true' }
 
@@ -157,7 +156,7 @@ jobs:
           APPIMAGE_EXTRACT_AND_RUN: 1
         run: |
           dotnet publish src/Downio/Downio.csproj -c Release -o build/Downio -r "$RUNTIME" \
-            --self-contained -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true
+            --self-contained
           mkdir -p "$RUNNER_TEMP/downio/symbols"
           find build/Downio -maxdepth 1 \( -name '*.dSYM' -o -name '*.dbg' -o -name '*.pdb' \) \
             -exec mv {} "$RUNNER_TEMP/downio/symbols/" \;

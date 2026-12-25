@@ -54,7 +54,7 @@ jobs:
             output="$RUNNER_TEMP/downio-macos/$runtime"
             mkdir -p "$output/symbols"
             dotnet publish src/Downio/Downio.csproj -c Release -o "$output/publish" -r "$runtime" \
-              --self-contained -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true
+              --self-contained
             find "$output/publish" -maxdepth 1 \( -name '*.dSYM' -o -name '*.dbg' -o -name '*.pdb' \) \
               -exec mv {} "$output/symbols/" \;
             tar -cf "$output/downio.$runtime.tar" -C "$output/publish" .
