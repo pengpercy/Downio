@@ -6,9 +6,9 @@
 	<name>Downio</name>
 	<summary>Open-source Downloader</summary>
 	<description>
-		<p>Open-source Downloader</p>
+		<p>Downio is a modern, open-source cross-platform download manager built with Avalonia and powered by aria2.</p>
 	</description>
-  <url type="homepage">https://github.com/percy/Downio</url>
+	<url type="homepage">https://github.com/pengpercy/Downio</url>
 	<launchable type="desktop-id">com.Downio.app.desktop</launchable>
 	<provides>
 		<id>com.Downio.app.desktop</id>

@@ -17,10 +17,15 @@ env:
 jobs:
   windows:
     name: Windows (${{ matrix.runtime }})
-    runs-on: windows-2022
+    runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        runtime: [win-x64, win-arm64]
+        include:
+          - runtime: win-x64
+            os: windows-2022
+          # Native arm64 runner avoids MSVC 14.44 cross-link LNK1322 on .NET 11 NativeAOT.
+          - runtime: win-arm64
+            os: windows-11-arm
     steps:
       - name: Checkout sources
         uses: actions/checkout@v7
