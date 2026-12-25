@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.103 - 2026-12-26
+
+- Fixed a packaging bug on .NET 11 where passing `PublishSingleFile=true` alongside `PublishAot=true` replaced the NativeAOT binary with `singlefilehost`, causing startup to fail with `The application to execute does not exist: 'Downio.dll'`.
+
 ## 1.0.102 - 2026-12-26
 
 - On Linux, custom title bar windows now use a subtler 6px corner radius to better match system windows, with a soft drop shadow when compositing is available (slightly softer when inactive) and automatic fallback when maximized, fullscreen, or uncomposited.
