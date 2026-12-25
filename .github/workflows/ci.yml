@@ -2,13 +2,13 @@ name: Continuous Integration
 
 on:
   push:
-    branches: [master]
+    branches: [master, dev]
     paths-ignore:
       - '**.md'
       - 'docs/**'
       - 'screenshots/**'
   pull_request:
-    branches: [master]
+    branches: [master, dev]
     paths-ignore:
       - '**.md'
       - 'docs/**'
@@ -22,29 +22,32 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  version:
     # A "release: vX" commit is pushed together with its tag, and the tag's Release run builds and
     # packages the same tree; building it here too only doubles the macOS runner demand.
     if: github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'release:')
-    name: Build
-    uses: ./.github/workflows/build.yml
-
-  version:
     name: Prepare version string
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.version.outputs.version }}
     steps:
       - name: Checkout sources
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
       - name: Output version string
         id: version
-        run: echo "version=$(cat VERSION)" >> "$GITHUB_OUTPUT"
+        run: echo "version=$(tr -d '[:space:]' < VERSION)" >> "$GITHUB_OUTPUT"
 
-  package:
-    needs: [build, version]
-    name: Package
-    uses: ./.github/workflows/package.yml
+  build:
+    needs: version
+    name: Build and package
+    uses: ./.github/workflows/build.yml
+    with:
+      version: ${{ needs.version.outputs.version }}
+
+  macos:
+    needs: version
+    name: macOS
+    uses: ./.github/workflows/macos.yml
     with:
       version: ${{ needs.version.outputs.version }}
     secrets: inherit
