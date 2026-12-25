@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.101 - 2026-12-25
+
+- On Linux, custom title bar windows now use circular caption buttons matching the desktop environment's left/right layout, with rounded window corners and a 1px outline when compositing is available.
+- On Linux, Chinese text now falls back to `Noto Sans CJK SC` (with `Inter` for Latin text) instead of older bitmap-hinted fonts such as WenQuanYi Zen Hei, including in monospace details.
+- Fixed a Linux startup crash when `notify-send` is not installed.
+
 ## 1.0.100 - 2026-11-01
 
 - On Windows the tray icon's right-click menu has been redesigned: a rounded surface with a soft shadow and a short fade-in, the app logo and current speed as a header, and an icon for every item that follows the light or dark theme.
