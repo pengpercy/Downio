@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.104 - 2026-12-30
+
+- Update download optimization: for this repository's public GitHub Release packages with a valid official SHA-256 digest, probe egress country via `https://ipinfo.io/country` (2s timeout, no IP stored). Only mainland China (`CN`) tries `https://githubproxy.cc/`, `https://ghfast.top/`, and then the official URL; all other regions, failed probes, or missing digests go straight to GitHub. Automatically falls back on timeout, network error, length mismatch, or SHA-256 mismatch, stops immediately on cancellation, cleans up temporary files, and only hands verified downloads to the updater.
+
 ## 1.0.103 - 2026-12-26
 
 - Fixed a packaging bug on .NET 11 where passing `PublishSingleFile=true` alongside `PublishAot=true` replaced the NativeAOT binary with `singlefilehost`, causing startup to fail with `The application to execute does not exist: 'Downio.dll'`.
