@@ -1,6 +1,29 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="Downio.Views.DownloadSourceRow">
+  <UserControl.Styles>
+    <Style Selector="TextBox.mirrorAddress">
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="MinHeight" Value="28" />
+      <Setter Property="Padding" Value="8,3" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="BorderBrush" Value="{DynamicResource ComboBoxBorderBrush}" />
+      <Setter Property="Background" Value="{DynamicResource InputBackgroundBrush}" />
+    </Style>
+    <Style Selector="TextBox.mirrorAddress:not(:disabled) /template/ Border#PART_BorderElement">
+      <Setter Property="Background" Value="{TemplateBinding Background}" />
+      <Setter Property="BorderThickness" Value="{TemplateBinding BorderThickness}" />
+      <Setter Property="BorderBrush" Value="{TemplateBinding BorderBrush}" />
+    </Style>
+    <Style Selector="TextBox.mirrorAddress:pointerover">
+      <Setter Property="BorderBrush" Value="{DynamicResource ComboBoxBorderBrushPointerOver}" />
+    </Style>
+    <Style Selector="TextBox.mirrorAddress:focus">
+      <Setter Property="BorderBrush" Value="{DynamicResource MirrorFieldFocusBrush}" />
+      <Setter Property="Background" Value="{DynamicResource InputFocusedBackgroundBrush}" />
+    </Style>
+  </UserControl.Styles>
   <StackPanel Spacing="6">
     <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
       <TextBlock Text="{DynamicResource MirrorTitle}" VerticalAlignment="Center" />
@@ -11,7 +34,7 @@
       <Button Grid.Column="2" x:Name="EditButton" Content="{DynamicResource MirrorEdit}" Click="Edit" Padding="9,4" />
     </Grid>
     <StackPanel x:Name="Editor" IsVisible="False" Spacing="6">
-      <TextBox x:Name="Address" PlaceholderText="https://mirror.example/" AutomationProperties.Name="{DynamicResource MirrorAddress}"
+      <TextBox x:Name="Address" Classes="mirrorAddress" PlaceholderText="https://mirror.example/" AutomationProperties.Name="{DynamicResource MirrorAddress}"
                KeyDown="HandleKey" />
       <TextBlock FontSize="12" Opacity="0.8" TextWrapping="Wrap"
                  Text="{DynamicResource MirrorHint}" />

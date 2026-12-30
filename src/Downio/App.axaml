@@ -207,6 +207,7 @@
                     <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="#FFFAFBFC" />
                     <SolidColorBrush x:Key="ComboBoxBackgroundPressed" Color="#FFF3F4F6" />
                     <SolidColorBrush x:Key="ComboBoxBorderBrush" Color="#FFDDE0E5" />
+                    <SolidColorBrush x:Key="MirrorFieldFocusBrush" Color="#7A000000" />
                     <SolidColorBrush x:Key="ComboBoxBorderBrushPointerOver" Color="#FFCDD1D7" />
                     <SolidColorBrush x:Key="ComboBoxBorderBrushPressed" Color="#FFC3C7CE" />
                     <SolidColorBrush x:Key="ComboBoxDropDownBackground" Color="#FFFFFFFF" />
@@ -269,6 +270,7 @@
                     <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="#FF404040" />
                     <SolidColorBrush x:Key="ComboBoxBackgroundPressed" Color="#FF363636" />
                     <SolidColorBrush x:Key="ComboBoxBorderBrush" Color="#1FFFFFFF" />
+                    <SolidColorBrush x:Key="MirrorFieldFocusBrush" Color="#8CFFFFFF" />
                     <SolidColorBrush x:Key="ComboBoxBorderBrushPointerOver" Color="#2EFFFFFF" />
                     <SolidColorBrush x:Key="ComboBoxBorderBrushPressed" Color="#26FFFFFF" />
                     <SolidColorBrush x:Key="ComboBoxDropDownBackground" Color="#FF333333" />
