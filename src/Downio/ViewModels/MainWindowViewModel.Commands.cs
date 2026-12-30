@@ -220,51 +220,11 @@ public partial class MainWindowViewModel
     }
 
     [RelayCommand]
-    public async Task CheckForUpdates(object? parameter)
+    public void CheckForUpdates(object? parameter)
     {
         if (UpdateWindowService.ActivateExisting()) return;
-        if (Application.Current?.ApplicationLifetime is not IClassicDesktopStyleApplicationLifetime { MainWindow: { } mainWindow }) return;
-
-        // Menus, tray and settings use the update window's own "Checking for updates…" stage.
-        if (parameter?.ToString() != "About")
-        {
+        if (Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime { MainWindow: { } mainWindow })
             UpdateWindowService.CheckInteractively(_settingsService, mainWindow);
-            return;
-        }
-
-        // The About window reports the result inline and only opens the updater when there is something new.
-        if (IsCheckingForUpdates) return;
-        IsUpdateCheckStatusVisible = false;
-        IsCheckingForUpdates = true;
-        ReleaseInfo? release = null;
-        try
-        {
-            release = await new UpdateService(_settingsService.Settings).CheckForUpdatesAsync(AppVersion.TrimStart('v'));
-            if (release == null)
-            {
-                UpdateCheckStatusText = GetString("MessageNoUpdates");
-                UpdateCheckStatusBrush = Brushes.Gray;
-            }
-        }
-        catch (Exception ex)
-        {
-            AppLog.Error(ex, "Update check failed");
-            UpdateCheckStatusText = $"{GetString("MessageUpdateCheckFailed")} {ex.Message}";
-            UpdateCheckStatusBrush = Brushes.Red;
-        }
-        finally
-        {
-            IsCheckingForUpdates = false;
-        }
-
-        if (release != null)
-        {
-            UpdateWindowService.ShowAvailable(release, _settingsService, mainWindow);
-            return;
-        }
-
-        IsUpdateCheckStatusVisible = true;
-        _ = Task.Delay(6000).ContinueWith(_ => IsUpdateCheckStatusVisible = false, TaskScheduler.FromCurrentSynchronizationContext());
     }
 
     private static string GetString(string key)

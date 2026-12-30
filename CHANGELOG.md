@@ -3,6 +3,7 @@
 ## 1.0.106 - 2026-12-30
 
 - Match the mirror address input in Settings and the update interface to the application theme, with rounded borders and a full focus outline instead of the Fluent bottom accent line.
+- Align all interactive update entry points with the staged update dialog. Improve progress, cancel behavior and manual download handling for Linux package installations.
 
 ## 1.0.105 - 2026-12-30
 

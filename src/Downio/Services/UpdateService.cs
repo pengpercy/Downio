@@ -51,11 +51,11 @@ public class UpdateService
         return client;
     }
 
-    public async Task<ReleaseInfo?> CheckForUpdatesAsync(string currentVersion)
+    public async Task<ReleaseInfo?> CheckForUpdatesAsync(string currentVersion, CancellationToken cancellationToken = default)
     {
         try
         {
-            var release = await GetLatestReleaseCoreAsync();
+            var release = await GetLatestReleaseCoreAsync(cancellationToken);
 
             if (release != null)
             {
@@ -90,16 +90,16 @@ public class UpdateService
         }
     }
 
-    private async Task<ReleaseInfo?> GetLatestReleaseCoreAsync()
+    private async Task<ReleaseInfo?> GetLatestReleaseCoreAsync(CancellationToken cancellationToken = default)
     {
-        var response = await _httpClient.GetAsync(GitHubReleasesApiUrl);
+        using var response = await _httpClient.GetAsync(GitHubReleasesApiUrl, cancellationToken);
         if (!response.IsSuccessStatusCode)
         {
-            var body = await response.Content.ReadAsStringAsync();
+            var body = await response.Content.ReadAsStringAsync(cancellationToken);
             throw new HttpRequestException($"HTTP {(int)response.StatusCode} {response.ReasonPhrase}: {body}");
         }
 
-        var json = await response.Content.ReadAsStringAsync();
+        var json = await response.Content.ReadAsStringAsync(cancellationToken);
         var releases = JsonSerializer.Deserialize(json, GitHubJsonContext.Default.ListReleaseInfo) ?? new List<ReleaseInfo>();
 
         return releases

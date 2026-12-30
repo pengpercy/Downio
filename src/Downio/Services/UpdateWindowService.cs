@@ -12,6 +12,7 @@ public static class UpdateWindowService
 {
     private static UpdateWindow? _currentWindow;
     private static bool _isPreparingInBackground;
+    private static UpdateViewModel? _backgroundViewModel;
 
     public static bool ActivateExisting()
     {
@@ -33,6 +34,11 @@ public static class UpdateWindowService
     public static void CheckInteractively(SettingsService settingsService, Window owner)
     {
         if (ActivateExisting()) return;
+        if (_backgroundViewModel is { } background)
+        {
+            Show(background, owner);
+            return;
+        }
 
         var viewModel = new UpdateViewModel(settingsService);
         Show(viewModel, owner);
@@ -43,6 +49,11 @@ public static class UpdateWindowService
     public static void ShowAvailable(ReleaseInfo release, SettingsService settingsService, Window owner)
     {
         if (ActivateExisting()) return;
+        if (_backgroundViewModel is { } background)
+        {
+            Show(background, owner);
+            return;
+        }
 
         var viewModel = new UpdateViewModel(settingsService);
         viewModel.ShowAvailable(release);
@@ -74,7 +85,7 @@ public static class UpdateWindowService
         }
 
         var viewModel = new UpdateViewModel(settingsService);
-        if (!settingsService.Settings.AutoInstallUpdates)
+        if (!settingsService.Settings.AutoInstallUpdates || !viewModel.CanInstallUpdate)
         {
             if (_currentWindow != null) return;
             viewModel.ShowAvailable(release);
@@ -82,7 +93,9 @@ public static class UpdateWindowService
             return;
         }
 
+        if (_currentWindow is not null) return;
         _isPreparingInBackground = true;
+        _backgroundViewModel = viewModel;
         try
         {
             if (!await viewModel.DownloadAndPrepareAsync(release)) return;
@@ -90,6 +103,7 @@ public static class UpdateWindowService
         finally
         {
             _isPreparingInBackground = false;
+            _backgroundViewModel = null;
         }
 
         // The user may have opened the updater manually meanwhile.

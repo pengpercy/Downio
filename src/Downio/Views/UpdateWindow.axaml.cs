@@ -24,6 +24,7 @@ public partial class UpdateWindow : DialogWindow
         InitializeComponent();
         DataContext = viewModel;
         viewModel.CloseRequested += (_, _) => Close();
+        Closing += (_, e) => e.Cancel = !viewModel.CanCancel;
         // Closing the window (Esc, close button) abandons whatever is in flight.
         Closed += (_, _) => viewModel.Cancel();
 
@@ -68,7 +69,7 @@ public partial class UpdateViewModel : ObservableObject
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsPromptMode), nameof(IsProgressMode), nameof(WindowTitle), nameof(StageText),
-        nameof(IsIndeterminate), nameof(ShowCancel), nameof(CanCancel), nameof(ShowInstallAndRelaunch), nameof(ShowDismiss))]
+        nameof(IsIndeterminate), nameof(IsExtracting), nameof(ShowCancel), nameof(CanCancel), nameof(ShowInstallAndRelaunch), nameof(ShowDismiss))]
     private UpdateStage _stage = UpdateStage.Checking;
 
     [ObservableProperty]
@@ -92,6 +93,9 @@ public partial class UpdateViewModel : ObservableObject
 
     public bool IsPromptMode => Stage == UpdateStage.Available;
     public bool IsProgressMode => !IsPromptMode;
+    public string InstallButtonText => CanInstallUpdate ? GetString("ButtonInstallUpdate", "Install Update") : GetString("ButtonUpdateDownloadPage", "Download Page");
+    public bool CanInstallUpdate => !OperatingSystem.IsLinux() || !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("APPIMAGE"));
+    public bool IsExtracting => Stage == UpdateStage.Extracting;
     public bool IsIndeterminate => Stage == UpdateStage.Checking;
     public bool ShowCancel => Stage is UpdateStage.Checking or UpdateStage.Downloading or UpdateStage.Extracting;
     public bool CanCancel => Stage != UpdateStage.Extracting;
@@ -139,7 +143,7 @@ public partial class UpdateViewModel : ObservableObject
         try
         {
             var release = await new UpdateService(_settingsService?.Settings)
-                .CheckForUpdatesAsync(CurrentVersion).WaitAsync(cts.Token);
+                .CheckForUpdatesAsync(CurrentVersion, cts.Token);
             if (release == null)
             {
                 DetailText = Format("UpdateUpToDateDetail", "{0} {1} is currently the newest version available.", AppName, CurrentVersion);
@@ -149,7 +153,7 @@ public partial class UpdateViewModel : ObservableObject
 
             ShowAvailable(release);
         }
-        catch (OperationCanceledException)
+        catch (OperationCanceledException) when (cts.IsCancellationRequested)
         {
         }
         catch (Exception ex)
@@ -184,6 +188,7 @@ public partial class UpdateViewModel : ObservableObject
 
             var downloadProgress = new Progress<(long Received, long Total)>(p =>
             {
+                if (Stage != UpdateStage.Downloading || cts.IsCancellationRequested) return;
                 Progress = p.Total > 0 ? (double)p.Received / p.Total : 0;
                 DetailText = p.Total > 0
                     ? $"{FormatSize(p.Received)} / {FormatSize(p.Total)}"
@@ -191,16 +196,17 @@ public partial class UpdateViewModel : ObservableObject
             });
             await new UpdateService(_settingsService?.Settings).DownloadUpdateAsync(asset, downloadPath, downloadProgress, cts.Token);
 
+            cts.Token.ThrowIfCancellationRequested();
             Stage = UpdateStage.Extracting;
             Progress = 0;
             DetailText = string.Empty;
-            _stagedUpdatePath = await UpdateApplier.PrepareAsync(downloadPath, new Progress<double>(p => Progress = p), cts.Token);
+            _stagedUpdatePath = await UpdateApplier.PrepareAsync(downloadPath, new Progress<double>(p => { if (Stage == UpdateStage.Extracting && !cts.IsCancellationRequested) Progress = p; }), cts.Token);
 
             Progress = 1;
             Stage = UpdateStage.ReadyToInstall;
             return true;
         }
-        catch (OperationCanceledException)
+        catch (OperationCanceledException) when (cts.IsCancellationRequested)
         {
             return false;
         }
@@ -213,7 +219,19 @@ public partial class UpdateViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private Task InstallUpdate() => DownloadAndPrepareAsync(Release);
+    private Task InstallUpdate()
+    {
+        if (CanInstallUpdate) return DownloadAndPrepareAsync(Release);
+        var url = Release.HtmlUrl;
+        if (string.IsNullOrWhiteSpace(url)) url = "https://github.com/pengpercy/Downio/releases/latest";
+        try
+        {
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(url) { UseShellExecute = true });
+            CloseRequested?.Invoke(this, EventArgs.Empty);
+        }
+        catch (Exception ex) { Fail(ex); }
+        return Task.CompletedTask;
+    }
 
     [RelayCommand]
     private void SkipThisVersion()

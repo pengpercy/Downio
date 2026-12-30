@@ -215,7 +215,7 @@
     <x:String x:Key="LabelDownloadingUpdate">Downloading update...</x:String>
     <x:String x:Key="ButtonUpdateNow">Download Now</x:String>
     <x:String x:Key="ButtonLater">Later</x:String>
-    <x:String x:Key="ButtonInstallAndRelaunch">Install and Relaunch</x:String>
+    <x:String x:Key="ButtonInstallAndRelaunch">Install and Restart</x:String>
     <x:String x:Key="LabelCurrentVersion">Current Version</x:String>
     <x:String x:Key="LabelNewVersion">New Version</x:String>
     <x:String x:Key="LabelUpdateReady">Update downloaded successfully</x:String>
@@ -242,7 +242,7 @@
     <x:String x:Key="UpdateStageChecking">Checking for updates…</x:String>
     <x:String x:Key="UpdateStageDownloading">Downloading update…</x:String>
     <x:String x:Key="UpdateStageExtracting">Extracting update…</x:String>
-    <x:String x:Key="UpdateStageReady">Ready to Install</x:String>
+    <x:String x:Key="UpdateStageReady">Ready to install</x:String>
     <x:String x:Key="UpdateStageUpToDate">You're up to date!</x:String>
     <x:String x:Key="UpdateUpToDateDetail">{0} {1} is currently the newest version available.</x:String>
     <x:String x:Key="UpdateStageFailed">Update Failed</x:String>
@@ -354,4 +354,5 @@
     <x:String x:Key="MirrorAuto">Auto</x:String>
     <x:String x:Key="MirrorInvalid">Enter an HTTPS URL without credentials, query or fragment.</x:String>
     <x:String x:Key="MirrorFailed">Could not save the source. Check folder permissions.</x:String>
+    <x:String x:Key="ButtonUpdateDownloadPage">Download Page</x:String>
 </ResourceDictionary>

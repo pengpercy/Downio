@@ -9,22 +9,31 @@
         mc:Ignorable="d"
         x:Class="Downio.Views.UpdateWindow"
         x:DataType="views:UpdateViewModel"
-        Classes="dialog"
+        Classes="dialog" CanMaximize="False" CanMinimize="False"
         Title="{Binding WindowTitle}">
+
+    <Window.Styles>
+        <Style Selector="ProgressBar.updateProgress">
+            <Setter Property="Foreground" Value="{DynamicResource SystemControlBackgroundAccentBrush}" />
+        </Style>
+        <Style Selector="ProgressBar.updateProgress.extracting">
+            <Setter Property="Foreground" Value="{DynamicResource SystemControlForegroundBaseMediumBrush}" />
+        </Style>
+    </Window.Styles>
 
     <!-- Sized by content: the prompt is a wide sheet with release notes, the progress stages a compact panel -->
     <controls:DialogHost Title="{Binding $parent[Window].Title}">
         <Panel>
             <!-- New version available -->
-            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="20" Width="600" IsVisible="{Binding IsPromptMode}">
-                <Image Grid.Column="0" Source="/Assets/Branding/app_icon.png" Width="64" Height="64" VerticalAlignment="Top" />
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="18" Width="576" IsVisible="{Binding IsPromptMode}">
+                <Image Grid.Column="0" Source="/Assets/Branding/app_icon.png" Width="56" Height="56" VerticalAlignment="Top" />
                 <Grid Grid.Column="1" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
-                    <TextBlock Grid.Row="0" Text="{Binding UpdateTitleText}" FontWeight="SemiBold" FontSize="15" />
+                    <TextBlock Grid.Row="0" Text="{Binding UpdateTitleText}" TextWrapping="Wrap" FontWeight="SemiBold" FontSize="15" />
                     <TextBlock Grid.Row="1" Text="{Binding UpdateDescriptionText}" FontSize="13" TextWrapping="Wrap"
                                Opacity="0.85" Margin="0,6,0,0" />
                     <TextBlock Grid.Row="2" Text="{DynamicResource LabelReleaseNotes}" FontSize="13" FontWeight="SemiBold"
                                Margin="0,14,0,6" />
-                    <Border Grid.Row="3" Height="206" CornerRadius="{DynamicResource ControlCornerRadius}" Padding="14,10"
+                    <Border Grid.Row="3" Height="216" CornerRadius="{DynamicResource ControlCornerRadius}" Padding="14,10"
                             Background="{DynamicResource CardBackgroundBrush}"
                             BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1">
                         <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
@@ -33,7 +42,7 @@
                     </Border>
                     <StackPanel Grid.Row="4" Margin="0,10,0,0">
                         <source:DownloadSourceRow />
-                        <CheckBox IsChecked="{Binding AutoInstallUpdates}" Margin="0,12,0,0">
+                        <CheckBox IsVisible="{Binding CanInstallUpdate}" IsChecked="{Binding AutoInstallUpdates}" Margin="0,12,0,0">
                             <TextBlock Text="{DynamicResource LabelAutoUpdate}" FontSize="13" />
                         </CheckBox>
                     </StackPanel>
@@ -43,7 +52,7 @@
                         <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="10">
                             <Button Classes="dialogButton" Content="{DynamicResource ButtonRemindLater}"
                                     Command="{Binding RemindMeLaterCommand}" />
-                            <Button Classes="dialogButton accent" Content="{DynamicResource ButtonInstallUpdate}"
+                            <Button Classes="dialogButton accent" Content="{Binding InstallButtonText}"
                                     Command="{Binding InstallUpdateCommand}" IsDefault="True" />
                         </StackPanel>
                     </Grid>
@@ -51,14 +60,14 @@
             </Grid>
 
             <!-- Checking / downloading / extracting / ready / up to date / failed -->
-            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="20" Width="420" IsVisible="{Binding IsProgressMode}">
-                <Image Grid.Column="0" Source="/Assets/Branding/app_icon.png" Width="64" Height="64" VerticalAlignment="Top" />
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="18" Width="400" IsVisible="{Binding IsProgressMode}">
+                <Image Grid.Column="0" Source="/Assets/Branding/app_icon.png" Width="56" Height="56" VerticalAlignment="Center" />
                 <StackPanel Grid.Column="1" Spacing="12">
                     <TextBlock Text="{Binding StageText}" FontWeight="SemiBold" FontSize="14" TextWrapping="Wrap" />
-                    <ProgressBar Height="6" MinHeight="6" CornerRadius="3" Minimum="0" Maximum="1"
+                    <ProgressBar Classes="updateProgress" Classes.extracting="{Binding IsExtracting}" Height="6" MinHeight="6" CornerRadius="3" Minimum="0" Maximum="1"
                                  Value="{Binding Progress}" IsIndeterminate="{Binding IsIndeterminate}"
                                  IsVisible="{Binding !ShowDismiss}" />
-                    <source:DownloadSourceRow IsVisible="{Binding ShowDismiss}" />
+
                     <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" MinHeight="32">
                         <TextBlock Grid.Column="0" Text="{Binding DetailText}" FontSize="12.5" Opacity="0.75"
                                    TextWrapping="Wrap" VerticalAlignment="Center" />
@@ -74,6 +83,7 @@
                                     IsVisible="{Binding ShowDismiss}" IsDefault="{Binding ShowDismiss}" />
                         </Panel>
                     </Grid>
+                    <source:DownloadSourceRow IsVisible="{Binding ShowDismiss}" />
                 </StackPanel>
             </Grid>
         </Panel>

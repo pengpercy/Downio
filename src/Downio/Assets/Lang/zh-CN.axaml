@@ -226,7 +226,7 @@
     <x:String x:Key="TitleNewVersionAvailable">新版本的 {0} 已经发布</x:String>
     <x:String x:Key="UpdateDescription">{0} {1} 可供下载，您现在的版本是 {2}。要现在下载吗？</x:String>
     <x:String x:Key="ButtonSkipVersion">跳过这个版本</x:String>
-    <x:String x:Key="ButtonRemindLater">稍后提示我</x:String>
+    <x:String x:Key="ButtonRemindLater">稍后提醒我</x:String>
     <x:String x:Key="ButtonInstallUpdate">安装更新</x:String>
     <x:String x:Key="LabelAutoUpdate">以后自动下载并安装更新</x:String>
     <x:String x:Key="LabelSwitchOn">开启</x:String>
@@ -354,4 +354,5 @@
     <x:String x:Key="MirrorAuto">自动</x:String>
     <x:String x:Key="MirrorInvalid">请输入 HTTPS 地址，不含凭据、查询参数或片段。</x:String>
     <x:String x:Key="MirrorFailed">无法保存下载源，请检查配置目录权限。</x:String>
+    <x:String x:Key="ButtonUpdateDownloadPage">前往下载页</x:String>
 </ResourceDictionary>
