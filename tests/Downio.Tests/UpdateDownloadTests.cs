@@ -33,7 +33,8 @@ public sealed class UpdateDownloadTests : IDisposable
 {
     private const string Official = "https://github.com/pengpercy/Downio/releases/download/v1/test.zip";
     private const string First = "https://githubproxy.cc/" + Official;
-    private const string Second = "https://ghfast.top/" + Official;
+    private const string Second = "https://gh-proxy.com/" + Official;
+    private const string Third = "https://ghfast.top/" + Official;
     private const string Country = "https://ipinfo.io/country";
     private readonly DirectoryInfo _dir = Directory.CreateTempSubdirectory();
     private readonly ReleaseAsset _asset = new()
@@ -61,14 +62,40 @@ public sealed class UpdateDownloadTests : IDisposable
         }
     }
 
-    private async Task Download(Handler handler, CancellationToken token = default)
+    private async Task Download(Handler handler, CancellationToken token = default, string? mirror = null)
     {
         using var client = new HttpClient(handler);
         var path = Path.Combine(_dir.FullName, _asset.Name);
-        await UpdateService.DownloadAsync(client, _asset, path, new Progress<(long, long)>(), token);
+        await UpdateService.DownloadAsync(client, _asset, path, new Progress<(long, long)>(), token, mirror);
         Assert.Equal("good", await File.ReadAllTextAsync(path, token));
         Assert.Single(_dir.GetFiles());
     }
+
+    [Fact]
+    public async Task CustomMirrorSkipsCountryAndFallsBackOnlyToGitHub()
+    {
+        var handler = new Handler(url => url == Official ? "good" : "fake");
+        await Download(handler, mirror: " https://mirror.example/cache ");
+        Assert.Equal(["https://mirror.example/cache/" + Official, Official], handler.Requests);
+    }
+
+    [Fact]
+    public async Task CustomMirrorCanServeVerifiedAsset()
+    {
+        var handler = new Handler(_ => "good");
+        await Download(handler, mirror: "https://mirror.example/");
+        Assert.Equal(["https://mirror.example/" + Official], handler.Requests);
+    }
+
+    [Theory]
+    [InlineData("http://mirror.example")]
+    [InlineData("https://")]
+    [InlineData("https://user@mirror.example/")]
+    [InlineData("https://mirror.example/?q=1")]
+    [InlineData("https://mirror.example/#fragment")]
+    [InlineData("  ")]
+    public void InvalidOrEmptyPrefixDoesNotEnableCustomMirror(string value)
+        => Assert.Null(UpdateMirror.Normalize(value));
 
     [Theory]
     [InlineData("CN\n", First)]
@@ -89,7 +116,7 @@ public sealed class UpdateDownloadTests : IDisposable
     {
         _asset.Digest = digest;
         var handler = new Handler(_ => "good");
-        await Download(handler);
+        await Download(handler, mirror: "https://mirror.example/");
         Assert.Equal([Official], handler.Requests);
     }
 
@@ -111,10 +138,11 @@ public sealed class UpdateDownloadTests : IDisposable
             Country => "CN",
             First => throw new TaskCanceledException(),
             Second => "fake",
+            Third => "503",
             _ => "good"
         });
         await Download(handler);
-        Assert.Equal([Country, First, Second, Official], handler.Requests);
+        Assert.Equal([Country, First, Second, Third, Official], handler.Requests);
     }
 
     [Fact]
@@ -143,6 +171,21 @@ public sealed class UpdateDownloadTests : IDisposable
     {
         var handler = new Handler(url => url == Country ? "CN" : "fake");
         await Assert.ThrowsAsync<InvalidDataException>(() => Download(handler));
+        Assert.Empty(_dir.GetFiles());
+    }
+
+    [Fact]
+    public async Task CancellingCustomMirrorStopsBeforeGitHub()
+    {
+        using var cts = new CancellationTokenSource();
+        var handler = new Handler(_ =>
+        {
+            cts.Cancel();
+            throw new OperationCanceledException(cts.Token);
+        });
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() =>
+            Download(handler, cts.Token, "https://mirror.example/"));
+        Assert.Equal(["https://mirror.example/" + Official], handler.Requests);
         Assert.Empty(_dir.GetFiles());
     }
 

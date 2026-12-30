@@ -345,4 +345,13 @@
     <x:String x:Key="Ed2kInvalidSearchTimeout">搜索超时必须在 10 到 600 秒之间。</x:String>
     <x:String x:Key="Ed2kInvalidServer">固定服务器必须使用 host:port 格式。</x:String>
     <x:String x:Key="Ed2kInvalidBootstrapUrl">引导文件地址必须是有效的 HTTP 或 HTTPS 地址。</x:String>
+    <x:String x:Key="MirrorTitle">下载源</x:String>
+    <x:String x:Key="MirrorEdit">使用镜像…</x:String>
+    <x:String x:Key="MirrorHint">镜像地址会拼在 GitHub 发布文件链接之前。留空保存可恢复自动选择。</x:String>
+    <x:String x:Key="MirrorAddress">镜像地址</x:String>
+    <x:String x:Key="MirrorCancel">取消</x:String>
+    <x:String x:Key="MirrorSave">保存</x:String>
+    <x:String x:Key="MirrorAuto">自动</x:String>
+    <x:String x:Key="MirrorInvalid">请输入 HTTPS 地址，不含凭据、查询参数或片段。</x:String>
+    <x:String x:Key="MirrorFailed">无法保存下载源，请检查配置目录权限。</x:String>
 </ResourceDictionary>

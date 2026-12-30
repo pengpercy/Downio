@@ -19,6 +19,7 @@
 
   <ItemGroup>
     <Compile Include="..\..\src\Downio\Services\UpdateService.cs" Link="UpdateService.cs" />
+    <Compile Include="..\..\src\Downio\Services\UpdateMirror.cs" Link="UpdateMirror.cs" />
   </ItemGroup>
 
   <ItemGroup>

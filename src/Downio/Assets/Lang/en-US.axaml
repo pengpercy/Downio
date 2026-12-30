@@ -345,4 +345,13 @@
     <x:String x:Key="Ed2kInvalidSearchTimeout">Search timeout must be between 10 and 600 seconds.</x:String>
     <x:String x:Key="Ed2kInvalidServer">Each static server must use the host:port format.</x:String>
     <x:String x:Key="Ed2kInvalidBootstrapUrl">Bootstrap URLs must be valid HTTP or HTTPS URLs.</x:String>
+    <x:String x:Key="MirrorTitle">Download source</x:String>
+    <x:String x:Key="MirrorEdit">Use mirror…</x:String>
+    <x:String x:Key="MirrorHint">The mirror URL is prepended to the GitHub release file URL. Save a blank address to restore automatic selection.</x:String>
+    <x:String x:Key="MirrorAddress">Mirror URL</x:String>
+    <x:String x:Key="MirrorCancel">Cancel</x:String>
+    <x:String x:Key="MirrorSave">Save</x:String>
+    <x:String x:Key="MirrorAuto">Auto</x:String>
+    <x:String x:Key="MirrorInvalid">Enter an HTTPS URL without credentials, query or fragment.</x:String>
+    <x:String x:Key="MirrorFailed">Could not save the source. Check folder permissions.</x:String>
 </ResourceDictionary>

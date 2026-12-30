@@ -1,4 +1,5 @@
 <views:DialogWindow xmlns="https://github.com/avaloniaui"
+        xmlns:source="using:Downio.Views"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -23,16 +24,19 @@
                                Opacity="0.85" Margin="0,6,0,0" />
                     <TextBlock Grid.Row="2" Text="{DynamicResource LabelReleaseNotes}" FontSize="13" FontWeight="SemiBold"
                                Margin="0,14,0,6" />
-                    <Border Grid.Row="3" Height="280" CornerRadius="{DynamicResource ControlCornerRadius}" Padding="14,10"
+                    <Border Grid.Row="3" Height="206" CornerRadius="{DynamicResource ControlCornerRadius}" Padding="14,10"
                             Background="{DynamicResource CardBackgroundBrush}"
                             BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1">
                         <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                             <md:MarkdownRenderer MarkdownBuilder="{Binding ReleaseNotesBuilder}" />
                         </ScrollViewer>
                     </Border>
-                    <CheckBox Grid.Row="4" IsChecked="{Binding AutoInstallUpdates}" Margin="0,12,0,0">
-                        <TextBlock Text="{DynamicResource LabelAutoUpdate}" FontSize="13" />
-                    </CheckBox>
+                    <StackPanel Grid.Row="4" Margin="0,10,0,0">
+                        <source:DownloadSourceRow />
+                        <CheckBox IsChecked="{Binding AutoInstallUpdates}" Margin="0,12,0,0">
+                            <TextBlock Text="{DynamicResource LabelAutoUpdate}" FontSize="13" />
+                        </CheckBox>
+                    </StackPanel>
                     <Grid Grid.Row="5" ColumnDefinitions="Auto,*,Auto" Margin="0,14,0,0">
                         <Button Grid.Column="0" Classes="dialogButton" Content="{DynamicResource ButtonSkipVersion}"
                                 Command="{Binding SkipThisVersionCommand}" />
@@ -54,6 +58,7 @@
                     <ProgressBar Height="6" MinHeight="6" CornerRadius="3" Minimum="0" Maximum="1"
                                  Value="{Binding Progress}" IsIndeterminate="{Binding IsIndeterminate}"
                                  IsVisible="{Binding !ShowDismiss}" />
+                    <source:DownloadSourceRow IsVisible="{Binding ShowDismiss}" />
                     <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" MinHeight="32">
                         <TextBlock Grid.Column="0" Text="{Binding DetailText}" FontSize="12.5" Opacity="0.75"
                                    TextWrapping="Wrap" VerticalAlignment="Center" />
