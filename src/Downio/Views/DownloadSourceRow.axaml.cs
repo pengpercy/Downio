@@ -9,6 +9,10 @@ namespace Downio.Views;
 
 public partial class DownloadSourceRow : UserControl
 {
+    public event EventHandler<bool>? EditingChanged;
+
+    public bool IsEditing => Editor.IsVisible;
+
     public DownloadSourceRow()
     {
         InitializeComponent();
@@ -25,8 +29,11 @@ public partial class DownloadSourceRow : UserControl
         Automatic.IsVisible = UpdateMirror.Current == null;
         SourceLabel.Text = UpdateMirror.Current;
         ToolTip.SetTip(SourceLabel, SourceLabel.Text);
+        bool wasEditing = Editor.IsVisible;
         Editor.IsVisible = false;
         EditButton.IsVisible = true;
+        if (wasEditing)
+            EditingChanged?.Invoke(this, false);
     }
 
     private void Edit(object? sender, RoutedEventArgs e)
@@ -35,6 +42,7 @@ public partial class DownloadSourceRow : UserControl
         SaveError.IsVisible = ErrorMessage.IsVisible = false;
         Editor.IsVisible = true;
         EditButton.IsVisible = false;
+        EditingChanged?.Invoke(this, true);
         Address.Focus();
         Address.SelectAll();
     }

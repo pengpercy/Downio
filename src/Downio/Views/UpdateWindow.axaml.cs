@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel;
 using System.Globalization;
 using System.IO;
 using System.Threading;
@@ -15,23 +16,92 @@ namespace Downio.Views;
 
 public partial class UpdateWindow : DialogWindow
 {
+    private const double ProgressWidth = 448;
+    private const double ProgressHeight = 204;
+    private const double ProgressEditorHeight = 324;
+    private const double PromptWidth = 624;
+    private const double PromptHeight = 480;
+    private const double PromptEditorHeight = 596;
+
+    private readonly UpdateViewModel _viewModel;
+    private bool _lastRounded;
+
     public UpdateWindow() : this(new UpdateViewModel())
     {
     }
 
     public UpdateWindow(UpdateViewModel viewModel)
     {
+        _viewModel = viewModel;
         InitializeComponent();
         DataContext = viewModel;
+        ApplyWindowSize(recenter: false);
+        PromptDownloadSource.EditingChanged += OnMirrorEditingChanged;
+        ProgressDownloadSource.EditingChanged += OnMirrorEditingChanged;
+        viewModel.PropertyChanged += OnViewModelPropertyChanged;
+        PropertyChanged += OnWindowPropertyChanged;
         viewModel.CloseRequested += (_, _) => Close();
         Closing += (_, e) => e.Cancel = !viewModel.CanCancel;
         // Closing the window (Esc, close button) abandons whatever is in flight.
-        Closed += (_, _) => viewModel.Cancel();
+        Closed += (_, _) =>
+        {
+            PropertyChanged -= OnWindowPropertyChanged;
+            PromptDownloadSource.EditingChanged -= OnMirrorEditingChanged;
+            ProgressDownloadSource.EditingChanged -= OnMirrorEditingChanged;
+            viewModel.PropertyChanged -= OnViewModelPropertyChanged;
+            viewModel.Cancel();
+        };
 
         if (Design.IsDesignMode)
         {
             LocalizationService.SwitchLanguage("zh-CN");
         }
+    }
+
+    private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(UpdateViewModel.IsPromptMode))
+            ApplyWindowSize(recenter: true);
+    }
+
+    private void OnMirrorEditingChanged(object? sender, bool isEditing)
+    {
+        ApplyWindowSize(recenter: false);
+    }
+
+    private void OnWindowPropertyChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
+    {
+        if (e.Property != ActualTransparencyLevelProperty && e.Property != WindowStateProperty)
+            return;
+
+        bool rounded = Classes.Contains("linuxRounded");
+        if (rounded != _lastRounded)
+            ApplyWindowSize(recenter: true);
+    }
+
+    private void ApplyWindowSize(bool recenter)
+    {
+        bool isPrompt = _viewModel.IsPromptMode;
+        bool isEditing = isPrompt ? PromptDownloadSource.IsEditing : ProgressDownloadSource.IsEditing;
+        bool rounded = Classes.Contains("linuxRounded");
+        _lastRounded = rounded;
+
+        double inset = rounded ? 24 : 0;
+        double targetWidth = (isPrompt ? PromptWidth : ProgressWidth) + inset;
+        double targetHeight = (isPrompt
+            ? (isEditing ? PromptEditorHeight : PromptHeight)
+            : (isEditing ? ProgressEditorHeight : ProgressHeight)) + inset;
+
+        if (recenter && IsVisible && Width > 0 && Height > 0)
+        {
+            var scale = RenderScaling > 0 ? RenderScaling : 1.0;
+            var dx = (int)Math.Round((targetWidth - Width) * scale / 2.0);
+            var dy = (int)Math.Round((targetHeight - Height) * scale / 2.0);
+            Position = new PixelPoint(Position.X - dx, Position.Y - dy);
+        }
+
+        if (Math.Abs(Width - targetWidth) > 0.5) Width = targetWidth;
+        if (Math.Abs(Height - targetHeight) > 0.5) Height = targetHeight;
     }
 }
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.107 - 2026-12-30
+
+- Keep the update dialog size stable between checking, up-to-date, downloading, extracting and ready-to-install states. Resize only for release details and mirror editing.
+
 ## 1.0.106 - 2026-12-30
 
 - Match the mirror address input in Settings and the update interface to the application theme, with rounded borders and a full focus outline instead of the Fluent bottom accent line.
